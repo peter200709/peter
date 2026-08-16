@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>黄兆权 · 个人简历</title>
+<style>
+/* ========== CSS Variables & Reset ========== */
+:root{
+  --primary:#0f4c81;
+  --primary-light:#3a7bd5;
+  --secondary:#00b4d8;
+  --accent:#f77f00;
+  --bg:#f8fafc;
+  --bg-card:#ffffff;
+  --text:#1e293b;
+  --text-secondary:#475569;
+  --text-light:#94a3b8;
+  --border:#e2e8f0;
+  --shadow:0 4px 20px rgba(0,0,0,0.06);
+  --shadow-hover:0 12px 30px rgba(0,0,0,0.12);
+  --radius:16px;
+  --radius-sm:10px;
+  --transition:200ms cubic-bezier(0.4,0,0.2,1);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  --max-width:1100px;
+  --nav-height:64px;
+  --gradient:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 50%,var(--secondary) 100%);
+  --badge-bg:rgba(15,76,129,0.1);
+  --badge-border:rgba(15,76,129,0.15);
+}
+[data-theme="dark"]{
+  --bg:#0f172a;
+  --bg-card:#1e293b;
+  --text:#f1f5f9;
+  --text-secondary:#cbd5e1;
+  --text-light:#94a3b8;
+  --border:#334155;
+  --shadow:0 4px 20px rgba(0,0,0,0.3);
+  --shadow-hover:0 12px 30px rgba(0,0,0,0.5);
+  --primary:#60a5fa;
+  --primary-light:#3b82f6;
+  --secondary:#22d3ee;
+  --accent:#fb923c;
+  --gradient:linear-gradient(135deg,#1e3a8a 0%,#2563eb 50%,#06b6d4 100%);
+  --badge-bg:rgba(96,165,250,0.15);
+  --badge-border:rgba(96,165,250,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  transition:background var(--transition),color var(--transition);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+a{color:var(--primary-light);text-decoration:none;transition:color var(--transition);}
+a:hover{color:var(--secondary);}
+ul{list-style:none;}
+img{max-width:100%;height:auto;display:block;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;border-radius:4px;}
+button,.btn,.tab-btn,.nav-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;}
+
+/* ========== Utilities ========== */
+.container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 20px;}
+.section{padding:80px 0 60px;}
+.section-title{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;margin-bottom:12px;position:relative;display:inline-block;}
+.section-title::after{content:'';position:absolute;left:0;bottom:-6px;width:60px;height:4px;background:var(--gradient);border-radius:4px;}
+.section-subtitle{color:var(--text-secondary);margin-bottom:40px;font-size:1.05rem;}
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow);
+  transition:transform var(--transition),box-shadow var(--transition),background var(--transition),border-color var(--transition);
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.badge{
+  display:inline-flex;align-items:center;
+  padding:6px 14px;border-radius:999px;
+  background:var(--badge-bg);
+  color:var(--primary-light);
+  font-size:0.85rem;font-weight:600;
+  margin:4px 4px 0 0;
+  border:1px solid var(--badge-border);
+  transition:all var(--transition);
+}
+.badge:hover{background:var(--primary-light);color:#fff;border-color:var(--primary-light);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 20px;border-radius:var(--radius-sm);
+  font-weight:600;font-size:0.95rem;
+  transition:transform var(--transition),box-shadow var(--transition),background var(--transition);
+  background:var(--primary-light);color:#fff;
+  min-height:44px;min-width:44px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.15);background:var(--primary);}
+.btn-outline{background:transparent;border:2px solid var(--primary-light);color:var(--primary-light);}
+.btn-outline:hover{background:var(--primary-light);color:#fff;}
+.btn-sm{padding:8px 14px;font-size:0.85rem;min-height:38px;}
+
+/* ========== Navigation ========== */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-height);
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  z-index:1000;
+  transition:background var(--transition),border-color var(--transition);
+}
+[data-theme="dark"] .nav{background:rgba(15,23,42,0.9);}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:100%;max-width:var(--max-width);margin:0 auto;padding:0 20px;
+}
+.nav-brand{font-weight:800;font-size:1.3rem;letter-spacing:-0.5px;}
+.nav-links{display:flex;align-items:center;gap:8px;}
+.nav-link{
+  padding:8px 14px;border-radius:8px;font-size:0.9rem;font-weight:500;
+  color:var(--text-secondary);transition:all var(--transition);
+  text-decoration:none;
+}
+.nav-link:hover{background:rgba(15,76,129,0.08);color:var(--primary-light);}
+.nav-actions{display:flex;align-items:center;gap:8px;}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--bg-card);border:1px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+  font-size:1.2rem;
+}
+.icon-btn:hover{background:var(--primary-light);color:#fff;border-color:var(--primary-light);}
+.menu-toggle{display:none;}
+@media(max-width:768px){
+  .nav-links{position:fixed;top:var(--nav-height);left:0;right:0;background:var(--bg-card);flex-direction:column;align-items:stretch;padding:16px;gap:4px;border-bottom:1px solid var(--border);box-shadow:var(--shadow);display:none;}
+  .nav-links.open{display:flex;}
+  .nav-link{justify-content:flex-start;padding:12px 16px;border-radius:8px;font-size:1rem;}
+  .menu-toggle{display:inline-flex;}
+}
+/* ========== Hero ========== */
+.hero{
+  padding:calc(var(--nav-height) + 40px) 0 40px;
+  background:var(--bg);
+  position:relative;
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:300px;
+  background:var(--gradient);opacity:0.08;z-index:0;
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:32px;align-items:center;}
+.hero-content h1{font-size:clamp(2.2rem,6vw,3.5rem);font-weight:800;letter-spacing:-1px;margin-bottom:8px;}
+.hero-content .title{font-size:1.2rem;color:var(--text-secondary);font-weight:500;margin-bottom:20px;}
+.hero-desc{color:var(--text-secondary);max-width:600px;margin-bottom:24px;font-size:1.05rem;}
+.hero-badges{display:flex;flex-wrap:wrap;margin-bottom:28px;}
+.hero-contact{display:flex;flex-wrap:wrap;gap:12px;}
+.hero-visual{display:none;}
+@media(min-width:768px){
+  .hero-inner{grid-template-columns:3fr 2fr;}
+  .hero-visual{display:block;}
+  .hero-visual .card{height:100%;display:flex;align-items:center;justify-content:center;background:var(--gradient);color:#fff;border:none;}
+  .hero-visual .avatar-placeholder{width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:800;color:#fff;}
+}
+/* ========== Highlights ========== */
+.highlights-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:640px){.highlights-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:992px){.highlights-grid{grid-template-columns:repeat(3,1fr);}}
+.highlight-card{
+  background:var(--bg-card);border-radius:var(--radius);padding:24px;
+  border-left:4px solid var(--primary-light);
+  box-shadow:var(--shadow);transition:all var(--transition);
+}
+.highlight-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-left-color:var(--secondary);}
+.highlight-number{font-size:2rem;font-weight:800;color:var(--primary-light);line-height:1;}
+.highlight-text{color:var(--text-secondary);margin-top:8px;font-size:0.95rem;}
+
+/* ========== Tabs ========== */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;border-bottom:2px solid var(--border);padding-bottom:0;}
+.tab-btn{
+  padding:10px 20px;border-radius:8px 8px 0 0;
+  font-weight:600;font-size:0.95rem;color:var(--text-secondary);
+  border-bottom:3px solid transparent;transition:all var(--transition);
+  background:transparent;min-height:44px;
+}
+.tab-btn:hover{color:var(--primary-light);background:rgba(15,76,129,0.05);}
+.tab-btn[aria-selected="true"]{
+  color:var(--primary-light);border-bottom-color:var(--primary-light);
+  background:rgba(15,76,129,0.08);
+}
+.tab-panel{display:none;animation:fadeIn 200ms ease;}
+.tab-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+/* Timeline */
+.timeline{position:relative;padding-left:24px;}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border);}
+.timeline-item{position:relative;margin-bottom:28px;}
+.timeline-item::before{
+  content:'';position:absolute;left:-20px;top:8px;width:12px;height:12px;border-radius:50%;
+  background:var(--primary-light);border:3px solid var(--bg-card);box-shadow:0 0 0 2px var(--primary-light);
+}
+.timeline-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.timeline-title{font-size:1.2rem;font-weight:700;}
+.timeline-org{font-weight:600;color:var(--primary-light);}
+.timeline-date{color:var(--text-light);font-size:0.9rem;}
+.timeline-desc{color:var(--text-secondary);}
+.timeline-desc ul{margin-top:8px;padding-left:20px;list-style:disc;}
+.timeline-desc li{margin-bottom:6px;}
+
+/* ========== Projects ========== */
+.projects-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:640px){.projects-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:992px){.projects-grid{grid-template-columns:repeat(3,1fr);}}
+.project-card{display:flex;flex-direction:column;height:100%;}
+.project-card h3{font-size:1.2rem;margin-bottom:8px;}
+.project-tech{display:flex;flex-wrap:wrap;margin-bottom:12px;gap:4px;}
+.project-desc{color:var(--text-secondary);font-size:0.95rem;flex:1;}
+.project-link{margin-top:16px;display:inline-flex;align-items:center;gap:6px;color:var(--primary-light);font-weight:600;}
+/* 项目图片画廊 */
+.project-images{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;
+}
+.project-images img{
+  width:calc(33.333% - 8px);
+  min-width:80px;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+  transition:transform var(--transition),box-shadow var(--transition);
+  object-fit:cover;
+  aspect-ratio:4/3;
+  background:#eee; /* 加载占位 */
+}
+.project-images img:hover{transform:scale(1.03);box-shadow:var(--shadow-hover);}
+@media(max-width:640px){
+  .project-images img{width:calc(50% - 8px);}
+}
+
+/* ========== AI App Section ========== */
+.ai-app-container{display:flex;flex-direction:column;align-items:center;gap:20px;}
+.ai-app-frame{
+  width:100%;
+  max-width:480px;
+  height:800px;
+  border:none;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  background:var(--bg-card);
+}
+@media(max-width:480px){
+  .ai-app-frame{height:600px;}
+}
+.ai-app-back{margin-top:16px;}
+
+/* ========== Skills ========== */
+.skills-container{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:768px){.skills-container{grid-template-columns:repeat(2,1fr);}}
+.skill-group{background:var(--bg-card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);}
+.skill-group h3{font-size:1.1rem;margin-bottom:16px;color:var(--primary-light);}
+.skill-item{margin-bottom:14px;}
+.skill-label{display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:4px;}
+.skill-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.skill-progress{height:100%;background:var(--gradient);border-radius:4px;transition:width 1s ease;}
+
+/* ========== Education & Certificates ========== */
+.edu-card{display:flex;flex-wrap:wrap;gap:24px;align-items:center;}
+.edu-icon{width:60px;height:60px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;flex-shrink:0;}
+.edu-info h3{font-size:1.4rem;font-weight:700;}
+.edu-info .meta{color:var(--text-secondary);margin:4px 0;}
+.cert-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px;}
+@media(min-width:640px){.cert-list{grid-template-columns:repeat(2,1fr);}}
+.cert-item{display:flex;align-items:center;gap:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;box-shadow:var(--shadow);}
+.cert-icon{font-size:1.5rem;}
+.cert-image{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:#eee;}
+
+/* ========== Life Gallery ========== */
+.life-gallery{
+  display:grid;grid-template-columns:1fr;gap:20px;
+}
+@media(min-width:640px){.life-gallery{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:992px){.life-gallery{grid-template-columns:repeat(3,1fr);}}
+.life-card{
+  background:var(--bg-card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.life-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.life-card img{
+  width:100%;height:200px;object-fit:cover;display:block;
+  transition:transform var(--transition);
+  background:#eee;
+}
+.life-card:hover img{transform:scale(1.02);}
+.life-card .life-caption{padding:16px;font-size:0.9rem;color:var(--text-secondary);}
+
+/* ========== Footer ========== */
+.footer{
+  text-align:center;padding:32px 20px;border-top:1px solid var(--border);
+  color:var(--text-light);font-size:0.9rem;background:var(--bg-card);
+}
+/* ========== Back to top ========== */
+.back-to-top{
+  position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;
+  background:var(--primary-light);color:#fff;font-size:1.5rem;
+  box-shadow:var(--shadow-hover);display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(20px);transition:all var(--transition);
+  z-index:999;
+}
+.back-to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+.back-to-top:hover{background:var(--primary);transform:translateY(-4px);}
+
+/* ========== Print Styles ========== */
+@media print{
+  .nav,.back-to-top,.hero-contact .btn,.tabs .tab-btn,.icon-btn,.menu-toggle,.ai-app-back{display:none !important;}
+  .ai-app-container{display:none !important;}
+  body{background:#fff;color:#000;}
+  .card,.highlight-card,.skill-group,.project-card,.cert-item,.life-card{box-shadow:none;border:1px solid #ccc;}
+  .section{padding:20px 0;}
+  .hero{padding-top:20px;}
+  .hero::before{display:none;}
+  .container{max-width:100%;}
+  .tab-panel{display:block !important;animation:none;}
+  .tabs{display:none;}
+  a{color:#000;}
+  .project-images img,.life-card img,.cert-image{max-width:200px;height:auto;}
+}
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="nav" role="banner">
+  <div class="nav-inner">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">☰</button>
+    <a href="#hero" class="nav-brand" style="text-decoration:none;color:var(--text);">黄兆权</a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#hero" class="nav-link">首页</a>
+      <a href="#highlights" class="nav-link">亮点</a>
+      <a href="#experience" class="nav-link">经历</a>
+      <a href="#projects" class="nav-link">项目</a>
+      <a href="#life" class="nav-link">生活</a>
+      <a href="#ai-app" class="nav-link">AI尝试</a>
+      <a href="#skills" class="nav-link">技能</a>
+      <a href="#education" class="nav-link">教育</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="切换深浅色模式" title="切换深浅色">🌓</button>
+      <button class="icon-btn" id="printBtn" aria-label="打印简历" title="打印">🖨️</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero 摘要区 -->
+<section id="hero" class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1>黄兆权</h1>
+      <p class="title">智能制造 / 人工智能训练 / 数据分析</p>
+      <p class="hero-desc" id="heroDesc">具备人工智能训练师高级认证，熟悉数据标注与模型评估；掌握Python、SQL及Excel数据分析基础；擅长PPT信息可视化与版式设计，书法摄影培养审美与专注力。正在寻求智能制造与AI训练方向的实践机会。</p>
+      <div class="hero-badges" id="heroBadges">
+        <span class="badge">AI训练师高级</span>
+        <span class="badge">Python/SQL</span>
+        <span class="badge">数据分析</span>
+        <span class="badge">PPT设计</span>
+        <span class="badge">智能制造</span>
+        <span class="badge">书法摄影</span>
+      </div>
+      <div class="hero-contact" id="heroContact">
+        <a href="tel:13433059086" class="btn">📞 电话</a>
+        <button class="btn btn-outline" id="wechatCopy" data-copy="Aa13433059086">📋 复制微信</button>
+        <button class="btn btn-outline" id="emailCopy" data-copy="" style="display:none;">✉️ 复制邮箱</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card">
+        <div class="avatar-placeholder">黄</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 亮点成果区 -->
+<section id="highlights" class="section">
+  <div class="container">
+    <h2 class="section-title">核心亮点</h2>
+    <p class="section-subtitle">关键成果与能力证明</p>
+    <div class="highlights-grid" id="highlightsGrid"></div>
+  </div>
+</section>
+
+<!-- 经历 Tabs -->
+<section id="experience" class="section">
+  <div class="container">
+    <h2 class="section-title">经历</h2>
+    <p class="section-subtitle">按类别查看实践与校园经历</p>
+    <div class="tabs" role="tablist" aria-label="经历分类" id="experienceTabs"></div>
+    <div id="experiencePanels"></div>
+  </div>
+</section>
+
+<!-- 项目 Tabs -->
+<section id="projects" class="section">
+  <div class="container">
+    <h2 class="section-title">项目经历</h2>
+    <p class="section-subtitle">个人实践与成果展示</p>
+    <div class="tabs" role="tablist" aria-label="项目分类" id="projectTabs"></div>
+    <div id="projectPanels"></div>
+  </div>
+</section>
+
+<!-- 生活瞬间 -->
+<section id="life" class="section">
+  <div class="container">
+    <h2 class="section-title">生活瞬间</h2>
+    <p class="section-subtitle">记录兴趣与日常，保持对生活的热爱</p>
+    <div class="life-gallery" id="lifeGallery"></div>
+  </div>
+</section>
+
+<!-- AI开发APP初步尝试 -->
+<section id="ai-app" class="section">
+  <div class="container">
+    <h2 class="section-title">AI开发APP初步尝试</h2>
+    <p class="section-subtitle">使用AI工具辅助开发的飞机游戏</p>
+    <div class="card ai-app-container">
+      <iframe src="./plane-game/game.html" class="ai-app-frame" width="480" height="800" frameborder="0" title="飞机游戏" loading="lazy" allow="autoplay; fullscreen"></iframe>
+      <a id="back-btn" href="./" title="返回简历主页" class="btn btn-outline btn-sm ai-app-back">← 返回主页</a>
+    </div>
+  </div>
+</section>
+
+<!-- 技能矩阵 -->
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-title">技能矩阵</h2>
+    <p class="section-subtitle">语言 / 工具 / 领域熟练度</p>
+    <div class="skills-container" id="skillsContainer"></div>
+  </div>
+</section>
+
+<!-- 教育与证书 -->
+<section id="education" class="section">
+  <div class="container">
+    <h2 class="section-title">教育与证书</h2>
+    <p class="section-subtitle">学历背景与资质认证</p>
+    <div id="educationContent"></div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <p>© 2026 黄兆权 · 简历更新时间：2026-08-16</p>
+</footer>
+
+<!-- 返回顶部按钮 -->
+<button class="back-to-top" id="backToTop" aria-label="返回顶部">↑</button>
+
+<script>
+/* ========== 简历数据 ========== */
+const resume = {
+  name: '黄兆权',
+  phone: '13433059086',
+  wechat: 'Aa13433059086',
+  email: '',
+  jobIntention: '智能制造 / 人工智能训练 / 数据分析',
+  heroDesc: '具备人工智能训练师高级认证，熟悉数据标注与模型评估；掌握Python、SQL及Excel数据分析基础；擅长PPT信息可视化与版式设计，书法摄影培养审美与专注力。正在寻求智能制造与AI训练方向的实践机会。',
+  heroBadges: ['AI训练师高级','Python/SQL','数据分析','PPT设计','智能制造','书法摄影'],
+  highlights: [
+    { number: '1', text: '持有阿里巴巴人工智能训练师（高级）证书，系统掌握数据标注、模型训练与效果评测方法' },
+    { number: '2', text: '书法作品获南城区三等奖，长期坚持练习，具备良好审美与专注力' },
+    { number: '3', text: '独立完成多份高质量PPT，多次获师生“最佳展示”评价，擅长信息可视化' },
+    { number: '4', text: '为多场校园活动提供摄影支持，作品被学校公众号采用，具备构图与叙事能力' },
+    { number: '5', text: '掌握Python/SQL/Excel数据分析基础，可进行数据处理与可视化呈现' }
+  ],
+  experience: [
+    {
+      id: 'exp1',
+      type: 'internship',
+      title: '人工智能训练师认证实践',
+      org: '阿里巴巴（在线认证）',
+      date: '2025.03 - 2025.06',
+      desc: '通过阿里人工智能训练师高级认证，系统学习并实践数据标注规范、模型训练流程、效果评测与优化方法。',
+      bullets: [
+        '完成数据标注、清洗与质量评估实践，掌握主流AI训练平台操作',
+        '参与模拟模型训练项目，基于反馈优化标注策略，标注效率提升约30%',
+        '通过高级认证考核，获得阿里巴巴人工智能训练师（高级）证书'
+      ]
+    },
+    {
+      id: 'exp2',
+      type: 'campus',
+      title: 'PPT设计制作实践',
+      org: '东莞城市学院',
+      date: '2024.09 - 至今',
+      desc: '为课程汇报及社团活动制作高质量演示文稿，注重逻辑架构与视觉呈现。',
+      bullets: [
+        '独立完成超过20份PPT设计，涵盖课程汇报、项目答辩、社团展示等场景',
+        '运用布尔运算、母版设计、动画切换等技巧，显著提升演示效果',
+        '多次获得师生“最佳展示”评价，部分作品被作为模板参考'
+      ]
+    },
+    {
+      id: 'exp3',
+      type: 'campus',
+      title: '校园摄影支持',
+      org: '东莞城市学院',
+      date: '2024.09 - 至今',
+      desc: '为校园活动提供摄影支持，负责现场拍摄、选片与后期处理。',
+      bullets: [
+        '参与超过10场校园活动拍摄，累计拍摄照片1000+张',
+        '部分作品被学校公众号及宣传物料采用，有效提升活动传播效果',
+        '具备良好的构图审美与画面叙事能力，快速捕捉关键瞬间'
+      ]
+    },
+    {
+      id: 'exp4',
+      type: 'campus',
+      title: '书法实践项目',
+      org: '个人长期坚持',
+      date: '2023.09 - 至今',
+      desc: '长期坚持书法练习，主攻楷书与行书，提升审美与专注力。',
+      bullets: [
+        '累计完成书法作品50+幅，多次参与校内书法展览与交流',
+        '作品获南城区书法比赛三等奖，获得师生一致好评',
+        '通过书法练习培养精益求精的工匠精神，迁移至学习与工作'
+      ]
+    }
+  ],
+  projects: [
+    {
+      id: 'proj1',
+      name: '个人书法实践项目',
+      tech: ['书法','楷书','行书'],
+      desc: '长期坚持书法练习，主攻楷书/行书，作品获南城区书法比赛三等奖。累计完成书法作品50+幅，多次参与校内书法展览与交流活动。通过书法练习培养精益求精的工匠精神。',
+      link: '',
+      images: ['./shufa.jpg', './yishu.jpg']
+    },
+    {
+      id: 'proj2',
+      name: '校园摄影实践项目',
+      tech: ['摄影','后期处理','构图'],
+      desc: '为10+场校园活动提供摄影支持，负责现场拍摄、选片与后期处理，累计拍摄照片1000+张。部分作品被用于学校公众号及宣传物料，有效提升活动传播效果。',
+      link: '',
+      images: ['./photo.jpg', './photo2.jpg', './photo3.jpg', './photo4.jpg', './photo5.JPG', './photo6.JPG']
+    },
+    {
+      id: 'proj3',
+      name: 'PPT设计制作实践项目',
+      tech: ['PowerPoint','信息可视化','版式设计'],
+      desc: '为20+门课程汇报及社团活动制作精美PPT，注重逻辑架构、视觉设计与数据图表呈现。多次获得师生“最佳展示”评价，熟练运用布尔运算、母版设计等高级功能。',
+      link: ''
+    }
+  ],
+  skills: [
+    { category: '人工智能训练', items: [
+      { name: '数据标注', level: 85 },
+      { name: '模型训练流程', level: 80 },
+      { name: '效果评测与优化', level: 75 }
+    ]},
+    { category: '办公与演示', items: [
+      { name: 'PowerPoint高级应用', level: 90 },
+      { name: '信息可视化', level: 85 },
+      { name: '版式与逻辑架构', level: 85 }
+    ]},
+    { category: '数据分析与编程', items: [
+      { name: 'Python基础', level: 60 },
+      { name: 'SQL基础', level: 55 },
+      { name: 'Excel数据处理', level: 70 }
+    ]},
+    { category: '智能制造基础', items: [
+      { name: 'CAD', level: 50 },
+      { name: 'PLC基础', level: 45 },
+      { name: '工业机器人基础', level: 40 }
+    ]},
+    { category: '个人素养', items: [
+      { name: '书法', level: 80 },
+      { name: '摄影', level: 75 },
+      { name: '团队协作', level: 85 }
+    ]}
+  ],
+  education: {
+    school: '东莞城市学院',
+    major: '智能制造专业',
+    degree: '本科',
+    date: '2023.09 - 2027.06',
+    gpa: '3.5/4.0',
+    rank: '前20%',
+    courses: ['智能制造系统','工业机器人技术','PLC编程','机械设计基础','自动化控制','Python程序设计','数据分析基础'],
+    honors: ['校级奖学金（待补）','优秀学生干部（待补）']
+  },
+  certificates: [
+    { name: '南城区书法比赛三等奖', org: '南城区文化部门', date: '2024年', image: '' },
+    { name: '阿里巴巴人工智能训练师（高级）证书', org: '阿里巴巴', date: '2025年', image: './zhengshu.jpg' },
+    { name: '全国大学英语四级（CET-4）', org: '教育部考试中心', date: '待补', image: '' },
+    { name: '全国计算机等级考试二级', org: '教育部考试中心', date: '待补', image: '' }
+  ],
+  lifeImages: [
+    { src: './xiongmao.jpg', caption: '我的小猫，治愈日常' },
+    { src: './photo2.jpg', caption: '云南大经幡，旅行的风景' },
+    { src: './photo.jpg', caption: '风景照 · 第一张' },
+    { src: './photo3.jpg', caption: '风景照 · 第二张' },
+    { src: './photo4.jpg', caption: '风景照 · 第三张' },
+    { src: './photo5.JPG', caption: '风景照 · 第四张' },
+    { src: './photo6.JPG', caption: '风景照 · 第五张' }
+  ]
+};
+
+/* ========== 工具函数 ========== */
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+/* ========== 渲染核心亮点 ========== */
+function renderHighlights() {
+  const grid = document.getElementById('highlightsGrid');
+  grid.innerHTML = '';
+  resume.highlights.forEach(h => {
+    const card = createEl('div', 'highlight-card');
+    const num = createEl('div', 'highlight-number', h.number);
+    const text = createEl('div', 'highlight-text', h.text);
+    card.appendChild(num);
+    card.appendChild(text);
+    grid.appendChild(card);
+  });
+}
+
+/* ========== 渲染经历 Tabs ========== */
+function renderExperience() {
+  const tabsContainer = document.getElementById('experienceTabs');
+  const panelsContainer = document.getElementById('experiencePanels');
+  tabsContainer.innerHTML = '';
+  panelsContainer.innerHTML = '';
+  const categories = [
+    { key: 'all', label: '全部' },
+    { key: 'internship', label: '实习实践' },
+    { key: 'campus', label: '校园经历' }
+  ];
+  const filteredData = {
+    all: resume.experience,
+    internship: resume.experience.filter(e => e.type === 'internship'),
+    campus: resume.experience.filter(e => e.type === 'campus')
+  };
+  categories.forEach((cat, idx) => {
+    const btn = createEl('button', 'tab-btn', cat.label);
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.setAttribute('aria-controls', `exp-panel-${cat.key}`);
+    btn.setAttribute('id', `exp-tab-${cat.key}`);
+    btn.dataset.target = cat.key;
+    btn.tabIndex = idx === 0 ? 0 : -1;
+    tabsContainer.appendChild(btn);
+    const panel = createEl('div', 'tab-panel' + (idx === 0 ? ' active' : ''));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('id', `exp-panel-${cat.key}`);
+    panel.setAttribute('aria-labelledby', `exp-tab-${cat.key}`);
+    panelsContainer.appendChild(panel);
+    renderExperiencePanel(cat.key, filteredData[cat.key], panel);
+  });
+  initTabs(tabsContainer, panelsContainer);
+}
+
+function renderExperiencePanel(key, items, panel) {
+  if (!items.length) {
+    panel.innerHTML = '<p style="color:var(--text-secondary);">暂无相关经历。</p>';
+    return;
+  }
+  const timeline = createEl('div', 'timeline');
+  items.forEach(item => {
+    const itemDiv = createEl('div', 'timeline-item');
+    const header = createEl('div', 'timeline-header');
+    const title = createEl('div', 'timeline-title', item.title);
+    const orgDate = createEl('div', '');
+    const org = createEl('span', 'timeline-org', item.org);
+    const date = createEl('span', 'timeline-date', '  |  ' + item.date);
+    orgDate.appendChild(org);
+    orgDate.appendChild(date);
+    header.appendChild(title);
+    header.appendChild(orgDate);
+    const desc = createEl('div', 'timeline-desc');
+    desc.innerHTML = '<p>' + item.desc + '</p>';
+    if (item.bullets && item.bullets.length) {
+      const ul = createEl('ul');
+      item.bullets.forEach(b => {
+        const li = createEl('li', '', b);
+        ul.appendChild(li);
+      });
+      desc.appendChild(ul);
+    }
+    itemDiv.appendChild(header);
+    itemDiv.appendChild(desc);
+    timeline.appendChild(itemDiv);
+  });
+  panel.appendChild(timeline);
+}
+
+/* ========== 渲染项目 Tabs ========== */
+function renderProjects() {
+  const tabsContainer = document.getElementById('projectTabs');
+  const panelsContainer = document.getElementById('projectPanels');
+  tabsContainer.innerHTML = '';
+  panelsContainer.innerHTML = '';
+  const categories = [
+    { key: 'all', label: '全部' },
+    { key: 'calligraphy', label: '书法' },
+    { key: 'photography', label: '摄影' },
+    { key: 'ppt', label: 'PPT设计' }
+  ];
+  const filteredData = {
+    all: resume.projects,
+    calligraphy: resume.projects.filter(p => p.name.includes('书法')),
+    photography: resume.projects.filter(p => p.name.includes('摄影')),
+    ppt: resume.projects.filter(p => p.name.includes('PPT'))
+  };
+  categories.forEach((cat, idx) => {
+    const btn = createEl('button', 'tab-btn', cat.label);
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.setAttribute('aria-controls', `proj-panel-${cat.key}`);
+    btn.setAttribute('id', `proj-tab-${cat.key}`);
+    btn.dataset.target = cat.key;
+    btn.tabIndex = idx === 0 ? 0 : -1;
+    tabsContainer.appendChild(btn);
+    const panel = createEl('div', 'tab-panel' + (idx === 0 ? ' active' : ''));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('id', `proj-panel-${cat.key}`);
+    panel.setAttribute('aria-labelledby', `proj-tab-${cat.key}`);
+    panelsContainer.appendChild(panel);
+    renderProjectPanel(filteredData[cat.key], panel);
+  });
+  initTabs(tabsContainer, panelsContainer);
+}
+
+function renderProjectPanel(projects, panel) {
+  if (!projects.length) {
+    panel.innerHTML = '<p style="color:var(--text-secondary);">暂无相关项目。</p>';
+    return;
+  }
+  const grid = createEl('div', 'projects-grid');
+  projects.forEach(proj => {
+    const card = createEl('div', 'card project-card');
+    const h3 = createEl('h3', '', proj.name);
+    const tech = createEl('div', 'project-tech');
+    proj.tech.forEach(t => {
+      tech.appendChild(createEl('span', 'badge', t));
+    });
+    const desc = createEl('div', 'project-desc', proj.desc);
+    card.appendChild(h3);
+    card.appendChild(tech);
+    card.appendChild(desc);
+    // 项目图片
+    if (proj.images && proj.images.length) {
+      const imgContainer = createEl('div', 'project-images');
+      proj.images.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = proj.name + ' 图片';
+        imgContainer.appendChild(img);
+      });
+      card.appendChild(imgContainer);
+    }
+    if (proj.link) {
+      const link = createEl('a', 'project-link', '查看详情 →');
+      link.href = proj.link;
+      link.target = '_blank';
+      card.appendChild(link);
+    }
+    grid.appendChild(card);
+  });
+  panel.appendChild(grid);
+}
+
+/* ========== 渲染技能矩阵 ========== */
+function renderSkills() {
+  const container = document.getElementById('skillsContainer');
+  container.innerHTML = '';
+  resume.skills.forEach(group => {
+    const groupDiv = createEl('div', 'skill-group');
+    const h3 = createEl('h3', '', group.category);
+    groupDiv.appendChild(h3);
+    group.items.forEach(item => {
+      const skillItem = createEl('div', 'skill-item');
+      const label = createEl('div', 'skill-label');
+      const name = createEl('span', '', item.name);
+      const level = createEl('span', '', item.level + '%');
+      label.appendChild(name);
+      label.appendChild(level);
+      const bar = createEl('div', 'skill-bar');
+      const progress = createEl('div', 'skill-progress');
+      progress.style.width = '0%';
+      progress.dataset.width = item.level + '%';
+      bar.appendChild(progress);
+      skillItem.appendChild(label);
+      skillItem.appendChild(bar);
+      groupDiv.appendChild(skillItem);
+    });
+    container.appendChild(groupDiv);
+  });
+  setTimeout(() => {
+    document.querySelectorAll('.skill-progress').forEach(bar => {
+      bar.style.width = bar.dataset.width;
+    });
+  }, 200);
+}
+
+/* ========== 渲染教育与证书 ========== */
+function renderEducation() {
+  const container = document.getElementById('educationContent');
+  container.innerHTML = '';
+  const eduCard = createEl('div', 'card edu-card');
+  const icon = createEl('div', 'edu-icon', '🎓');
+  const info = createEl('div', 'edu-info');
+  const h3 = createEl('h3', '', resume.education.school);
+  const meta = createEl('div', 'meta', resume.education.major + ' · ' + resume.education.degree + ' · ' + resume.education.date);
+  const gpa = createEl('div', 'meta', 'GPA: ' + resume.education.gpa + ' · 排名: ' + resume.education.rank);
+  info.appendChild(h3);
+  info.appendChild(meta);
+  info.appendChild(gpa);
+  if (resume.education.courses.length) {
+    const coursesDiv = createEl('div', 'meta', '主修课程: ' + resume.education.courses.join('、'));
+    info.appendChild(coursesDiv);
+  }
+  if (resume.education.honors.length && resume.education.honors[0] !== '待补') {
+    const honorsDiv = createEl('div', 'meta', '荣誉: ' + resume.education.honors.join('、'));
+    info.appendChild(honorsDiv);
+  }
+  eduCard.appendChild(icon);
+  eduCard.appendChild(info);
+  container.appendChild(eduCard);
+  const certTitle = createEl('h3', '', '证书与资质');
+  certTitle.style.margin = '32px 0 16px';
+  container.appendChild(certTitle);
+  const certList = createEl('div', 'cert-list');
+  resume.certificates.forEach(cert => {
+    const item = createEl('div', 'cert-item');
+    if (cert.image) {
+      const img = document.createElement('img');
+      img.src = cert.image;
+      img.alt = cert.name;
+      img.className = 'cert-image';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      item.appendChild(img);
+    } else {
+      const certIcon = createEl('span', 'cert-icon', '📜');
+      item.appendChild(certIcon);
+    }
+    const certInfo = createEl('div', '');
+    const certName = createEl('strong', '', cert.name);
+    const certOrg = createEl('div', '', cert.org + ' · ' + cert.date);
+    certInfo.appendChild(certName);
+    certInfo.appendChild(certOrg);
+    item.appendChild(certInfo);
+    certList.appendChild(item);
+  });
+  container.appendChild(certList);
+}
+
+/* ========== 渲染生活瞬间 ========== */
+function renderLifeGallery() {
+  const container = document.getElementById('lifeGallery');
+  container.innerHTML = '';
+  resume.lifeImages.forEach(item => {
+    const card = createEl('div', 'life-card');
+    const img = document.createElement('img');
+    img.src = item.src;
+    img.alt = item.caption || '生活图片';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const caption = createEl('div', 'life-caption', item.caption);
+    card.appendChild(img);
+    card.appendChild(caption);
+    container.appendChild(card);
+  });
+}
+
+/* ========== Tabs 交互（ARIA + 键盘） ========== */
+function initTabs(tabsContainer, panelsContainer) {
+  const tabs = Array.from(tabsContainer.querySelectorAll('.tab-btn'));
+  const panels = Array.from(panelsContainer.querySelectorAll('.tab-panel'));
+  function activateTab(targetKey) {
+    tabs.forEach(tab => {
+      const isSelected = tab.dataset.target === targetKey;
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      tab.tabIndex = isSelected ? 0 : -1;
+    });
+    panels.forEach(panel => {
+      const panelKey = panel.id.replace(/^(exp|proj)-panel-/, '');
+      if (panelKey === targetKey) {
+        panel.classList.add('active');
+      } else {
+        panel.classList.remove('active');
+      }
+    });
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activateTab(tab.dataset.target);
+    });
+    tab.addEventListener('keydown', (e) => {
+      const currentIndex = tabs.indexOf(tab);
+      let newIndex = currentIndex;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        newIndex = (currentIndex + 1) % tabs.length;
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        newIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        newIndex = 0;
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        newIndex = tabs.length - 1;
+      }
+      if (newIndex !== currentIndex) {
+        tabs[newIndex].focus();
+        activateTab(tabs[newIndex].dataset.target);
+      }
+    });
+  });
+  if (tabs.length) activateTab(tabs[0].dataset.target);
+}
+
+/* ========== 主题切换 ========== */
+function initTheme() {
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+}
+
+/* ========== 移动端菜单 ========== */
+function initMobileMenu() {
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+/* ========== 返回顶部 ========== */
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ========== 打印 ========== */
+function initPrint() {
+  const printBtn = document.getElementById('printBtn');
+  printBtn.addEventListener('click', () => {
+    window.print();
+  });
+}
+
+/* ========== 复制按钮 ========== */
+function initCopyButtons() {
+  const wechatBtn = document.getElementById('wechatCopy');
+  const emailBtn = document.getElementById('emailCopy');
+  if (!resume.email || resume.email === '' || resume.email === '【待补】') {
+    emailBtn.style.display = 'none';
+  } else {
+    emailBtn.style.display = 'inline-flex';
+  }
+  wechatBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(wechatBtn.dataset.copy);
+      const originalText = wechatBtn.textContent;
+      wechatBtn.textContent = '✅ 已复制';
+      setTimeout(() => { wechatBtn.textContent = originalText; }, 1500);
+    } catch (err) {
+      alert('复制失败，请手动复制微信号: ' + wechatBtn.dataset.copy);
+    }
+  });
+  if (emailBtn.style.display !== 'none') {
+    emailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailBtn.dataset.copy);
+        const originalText = emailBtn.textContent;
+        emailBtn.textContent = '✅ 已复制';
+        setTimeout(() => { emailBtn.textContent = originalText; }, 1500);
+      } catch (err) {
+        alert('复制失败，请手动复制邮箱: ' + emailBtn.dataset.copy);
+      }
+    });
+  }
+}
+
+/* ========== 初始化所有 ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderHighlights();
+  renderExperience();
+  renderProjects();
+  renderSkills();
+  renderEducation();
+  renderLifeGallery();
+  initTheme();
+  initMobileMenu();
+  initBackToTop();
+  initPrint();
+  initCopyButtons();
+});
+</script>
+</body>
+</html>
